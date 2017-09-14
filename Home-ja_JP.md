@@ -4,7 +4,7 @@
 
 ## 翻訳手順について
 
-翻訳対象のテキストは、リポジトリ内の[i18n/poディレクトリ](https://github.com/openstandia/keycloak-documentation-i18n/tree/translation/i18n/po)配下で`pot`、`po`ファイルとして管理しています。
+翻訳対象のテキストは、リポジトリ内の [i18nディレクトリ](https://github.com/openstandia/keycloak-documentation-i18n/tree/translation/i18n) 以下で `pot`、`po` ファイルとして管理しています。
 `pot`と`po`ファイルは、ソフトウェアの国際化ライブラリである[gettext](https://www.gnu.org/software/gettext/)で利用されているテンプレートファイルと翻訳リソースファイルです。`pot`ファイルは翻訳対象の文字列リストを保持するファイルになっています。この`pot`ファイルに対して言語ごとに`po`ファイルを作成し、英語原文に対応する訳文を書いていきます。
 
 翻訳者は`po`ファイルを作成し訳文を書いていくのが主なタスクになります。なお、`po`ファイルの初回の生成はツールにより自動で行いますので、翻訳者が手動で作成する必要はありません。以下、詳細な翻訳手順になります。
