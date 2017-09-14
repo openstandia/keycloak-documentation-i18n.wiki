@@ -11,7 +11,7 @@
 
 ## 事前準備
 
-翻訳作業の効率化や用語の統一のため、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)というサービスを利用しています。プロジェクトに招待しますので使用されるCrowdinアカウント名を事前にご連絡ください。
+翻訳作業の効率化や用語の統一のため、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)というサービスを利用しています。プロジェクトに招待しますので使用される[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)アカウント名を事前にご連絡ください。
 
 TODO: 用語集を作るのはこれからなので、でき次第使い方を書く
 
@@ -21,12 +21,12 @@ TODO: 用語集を作るのはこれからなので、でき次第使い方を�
 2. 翻訳対象の`pot`ファイルをクリックして編集画面を開きます。(**`po`ファイルではないので注意**)
 3. Crowdin上の編集画面で訳文を書いていき、保存します。
 4. 翻訳が完了したファイルは、レビュアーがCrowdin上でチェックします。
-5. 翻訳されたファイルは、CrowdinからGitHubに自動的にプルリクエストが出されます。この際、pushされたブランチに対してもCircle CIによる自動ビルドが行われ、翻訳後のドキュメントが生成されます。Circle CIのビルド結果のArtifactsからダウンロードして確認することができます。
+5. 翻訳されたファイルは、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)からGitHubに自動的にプルリクエストが出されます。この際、pushされたブランチに対しても[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)による自動ビルドが行われ、翻訳後のドキュメントが生成されます。[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果のArtifactsからダウンロードして確認することができます。
 4. レビュアーはプルリクエスト内容をレビューし、マージします。
-5. Circle CIで自動ビルドされ、公開先サイトにアップロードされます。
+5. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、公開先サイトにアップロードされます。
 
 ## 技術的な仕組みについて
 
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
 本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使って[AsciiDoc](https://github.com/asciidoc/asciidoc)から翻訳対象のテキスト(`pot`ファイル)を抽出し、管理しています。
-なお、[po4a](po4a.alioth.debian.org)により`po`ファイルも生成されますが、[Crowdin]側では`pot`ファイルを翻訳すると`po`ファイルが生成され保存されるようになっています。
+なお、[po4a](po4a.alioth.debian.org)により`po`ファイルも生成されますが、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)側では`pot`ファイルを翻訳すると`po`ファイルが生成され保存されるようになっています。
