@@ -13,8 +13,6 @@
 
 翻訳作業の効率化や用語の統一のため、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)というサービスを利用しています。[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)のアカウント作成し、[keycloak-documentation-i18n プロジェクトページ](https://crowdin.com/project/keycloak-documentation-i18n) より翻訳参加を申し込んでください。
 
-TODO: 用語集を作るのはこれからなので、でき次第使い方を書く
-
 ## 翻訳手順
 
 1. [Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)から、翻訳する言語をクリックします。
@@ -24,6 +22,50 @@ TODO: 用語集を作るのはこれからなので、でき次第使い方を�
 5. 翻訳されたファイルは、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)からGitHubに自動的にプルリクエストが出されます。この際、pushされたブランチに対しても[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)による自動ビルドが行われ、翻訳後のドキュメントが生成されます。[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果のArtifactsからダウンロードして確認することができます。
 4. レビュアーはプルリクエスト内容をレビューし、マージします。
 5. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、公開先サイトにアップロードされます。
+
+## 用語集について
+
+[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)で用語集を作成しています。
+翻訳の際に、用語集にある単語・フレーズが登場した場合は用語集に合わせて翻訳してください。
+用語集に登録されている場合は、原文中の該当箇所が点線で下線が引かれて表示されるため、簡単に気づくことができます。
+
+用語集に登録した方がよい単語・フレーズがありましたら是非登録してください。原文の該当箇所をマウスで選択し、ポップアップメニューより
+ *Create Term* をクリックすることで登録できます。
+
+## 翻訳時の注意点
+
+### [AsciiDoc](https://github.com/asciidoc/asciidoc)記法を訳文でも使用する
+
+以下は、上から ハイライト付き、イタリック、ボールドのスタイルた適用されます。訳文でもそのまま使用してください。
+
+```
+`foo`
+_bar_
+*hoge*
+```
+
+以下のような `{}` 囲みは変数の仕様箇所になります(自動置換されます)。訳文でもそのまま使用してください。
+
+```
+{installguide_name}
+```
+
+以下はHTMLリンク用の書式です。これもそのまま使用してください。
+
+```
+link:{installguide_link}[{installguide_name}]
+```
+
+以下はドキュメント内へのリンクですが、`<<_install-boot, インストールと起動>>` のように訳します。
+
+```
+<<_install-boot, Installing and Booting>>
+```
+
+### 画面操作の指示で使用される単語について
+
+画面内のラベルやボタン名については翻訳せずに、英語のままとしてください。
+マニュアル中のキャプチャ画像は英語のままのため、そちらに合わせます。
 
 ## 技術的な仕組みについて
 
