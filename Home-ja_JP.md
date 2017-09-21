@@ -62,7 +62,7 @@ link:{installguide_link}[{installguide_name}]
 <<_install-boot, Installing and Booting>>
 ```
 
-### 画面操作の指示で使用される単語について
+### 画面操作の指示で使用される単語は英語のままとする
 
 画面内のラベルやボタン名については翻訳せずに、英語のままとしてください。
 マニュアル中のキャプチャ画像は英語のままのため、そちらに合わせます。
