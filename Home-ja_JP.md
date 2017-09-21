@@ -44,13 +44,19 @@ _bar_
 *hoge*
 ```
 
-以下のような `{}` 囲みは変数の仕様箇所になります(自動置換されます)。訳文でもそのまま使用してください。
+以下のような `{}` 囲みは変数の使用箇所になります(自動置換されます)。訳文でもそのまま使用してください。
 
 ```
 {installguide_name}
 ```
 
-以下はHTMLリンク用の書式です。これもそのまま使用してください。
+以下はHTMLリンク用の書式です。`link:http://openid.net/specs/openid-connect-session-1_0.html#ChangeNotification[iframeトリック]` のように訳します。
+
+```
+link:http://openid.net/specs/openid-connect-session-1_0.html#ChangeNotification[iframe trick]
+```
+
+以下のような変数とHTMLリンクを組み合わせた場合もあります。この場合は、訳語は `link:{installguide_link}[{installguide_name}]` のままとなります。
 
 ```
 link:{installguide_link}[{installguide_name}]
@@ -60,6 +66,20 @@ link:{installguide_link}[{installguide_name}]
 
 ```
 <<_install-boot, Installing and Booting>>
+```
+
+以下のように、`ifeval～endif` で囲まれている場合があります(po抽出の精度の問題です)。
+
+```
+ifeval::[{project_product}==true] Each step is described in more detail ... endif::[] ifeval::[{project_product}==true]
+```
+
+これについては、以下の様に訳文には改行を含めてください。
+
+```
+ifeval::[{project_product}==true]
+Each step is described in more detail ...
+endif::[] ifeval::[{project_product}==true]
 ```
 
 ### 画面操作の指示で使用される単語は英語のままとする
