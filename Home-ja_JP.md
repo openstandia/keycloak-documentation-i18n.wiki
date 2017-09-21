@@ -19,9 +19,9 @@
 2. 翻訳対象の`po`ファイルをクリックして編集画面を開きます。
 3. Crowdin上の編集画面で訳文を書いていき、保存します。
 4. 翻訳が完了したファイルは、レビュアーがCrowdin上でチェックします。
-5. 翻訳されたファイルは、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)からGitHubに自動的にプルリクエストが出されます。この際、pushされたブランチに対しても[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)による自動ビルドが行われ、翻訳後のドキュメントが生成されます。[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果のArtifactsからダウンロードして確認することができます。
+5. 翻訳されたファイルは、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)からGitHubに自動的にプルリクエストが出されます。
 4. レビュアーはプルリクエスト内容をレビューし、マージします。
-5. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、公開先サイトにアップロードされます。
+5. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳後のドキュメントが生成されます。[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からダウンロードして確認することができます。また、公開先サイト(準備中)に開発版として自動アップロードされます。
 
 ## 用語集について
 
