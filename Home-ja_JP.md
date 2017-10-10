@@ -23,6 +23,47 @@
 4. レビュアーはプルリクエスト内容をレビューし、マージします。
 5. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳後のドキュメントが生成されます。[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からダウンロードして確認することができます。また、公開先サイト(準備中)に開発版として自動アップロードされます。
 
+## 翻訳スタイルガイド
+[日本翻訳連盟](https://www.jtf.jp/jp/style_guide/styleguide_top.html)で公開されている[JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/jp/style_guide/pdf/jtf_style_guide.pdf)に従います。
+
+### 「6. 長いカタカナ複合語は全角中黒または半角スペースで区切る。」
+前者の全角中黒（クライアント・アプリケーション）スタイルで統一します。
+
+### [AsciiDoc](https://github.com/asciidoc/asciidoc)変数前後の半角スペースは不要
+
+```
+{project_name} ログインページが開きます
+↓
+{project_name}ログインページが開きます
+```
+
+`<<...>>`の場合も前後に半角スペースをいれません
+
+```
+インストールを完了し、<<_install-boot, インストールと起動>> のチュートリアル
+↓
+インストールを完了し、<<_install-boot, インストールと起動>>のチュートリアル
+```
+
+link:{...}[...]も半角スペースをいれない
+
+```
+詳しくは link:{installguide_link}[{installguide_name}] ならびに
+↓
+詳しくはlink:{installguide_link}[{installguide_name}]ならびに
+```
+
+** ⚠️注意⚠️ **
+`*_`` で囲まれたスタイル適用の場合は、常に前後に必ず半角スペースを入れてください。
+でないと、スタイルが適用されず、
+
+```
+「WAR MODULE NAMEを*vanilla* に書き換えます。」
+```
+
+みたいにそのままHTMLでも出てしまいます。
+
+
 ## 用語集について
 
 [Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)で用語集を作成しています。
