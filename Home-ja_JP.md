@@ -29,43 +29,6 @@
 ### 「6. 長いカタカナ複合語は全角中黒または半角スペースで区切る。」
 前者の全角中黒（クライアント・アプリケーション）スタイルで統一します。
 
-### [AsciiDoc](https://github.com/asciidoc/asciidoc)変数前後の半角スペースは不要
-
-`{...}`の場合は前後に半角スペースを入れません。
-
-```
-{project_name} ログインページが開きます
-↓
-{project_name}ログインページが開きます
-```
-
-`<<...>>`の場合も前後に半角スペースをいれません。
-
-```
-インストールを完了し、<<_install-boot, インストールと起動>> のチュートリアル
-↓
-インストールを完了し、<<_install-boot, インストールと起動>>のチュートリアル
-```
-
-`link:{...}[...]`の前後にも半角スペースをいれません。
-
-```
-詳しくは link:{installguide_link}[{installguide_name}] ならびに
-↓
-詳しくはlink:{installguide_link}[{installguide_name}]ならびに
-```
-
-⚠️**注意**
-`` *_` `` で囲まれたスタイル適用の場合は、常に前後に必ず半角スペースを入れてください。
-でないと、スタイルが適用されず、
-
-```
-「WAR MODULE NAMEを*vanilla* に書き換えます。」
-```
-
-みたいにそのままHTMLでも出てしまいます。
-
-
 ## 用語集について
 
 [Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)で用語集を作成しています。
@@ -124,6 +87,50 @@ ifeval::[{project_product}==true]
 Each step is described in more detail ...
 endif::[] ifeval::[{project_product}==true]
 ```
+
+### [AsciiDoc](https://github.com/asciidoc/asciidoc)変数前後の半角スペースは不要
+
+`{...}`の場合は前後に半角スペースを入れません。
+
+```
+{project_name} ログインページが開きます
+↓
+{project_name}ログインページが開きます
+```
+
+`<<...>>`の場合も前後に半角スペースをいれません。
+
+```
+インストールを完了し、<<_install-boot, インストールと起動>> のチュートリアル
+↓
+インストールを完了し、<<_install-boot, インストールと起動>>のチュートリアル
+```
+
+`link:{...}[...]`の前後にも半角スペースをいれません。
+
+```
+詳しくは link:{installguide_link}[{installguide_name}] ならびに
+↓
+詳しくはlink:{installguide_link}[{installguide_name}]ならびに
+```
+
+### [AsciiDoc](https://github.com/asciidoc/asciidoc)スタイル前後の半角スペースは必要
+
+`` *_` `` で囲まれたスタイル適用の場合は、**常に前後に必ず半角スペースを入れてください**。
+
+```
+WAR MODULE NAMEを*vanilla*に書き換えます。
+↓
+WAR MODULE NAMEを *vanilla* に書き換えます。
+```
+
+でないと、スタイルが適用されず、
+
+```
+WAR MODULE NAMEを*vanilla*に書き換えます。
+```
+
+のようににそのままHTMLでも出力されてしまいます。
 
 ### 画面操作の指示で使用される単語は英語のままとする
 
