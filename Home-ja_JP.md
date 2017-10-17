@@ -26,13 +26,13 @@
 1. `翻訳者` [Transifex](https://www.transifex.com/openstandia/keycloak-documentation-i18n/translate/#ja_JP)にアクセスして翻訳対象の一覧画面を開きます。
 2. `翻訳者` 翻訳対象の`po`ファイル(Transifexではリソースといいます)をクリックして編集画面を開きます。
 3. `翻訳者` Transifex上の編集画面で訳文を書いていき、保存します。
-4. 翻訳が完了したリソースは、GitHubに自動連携されてプルリクエストが作成されます。
-5. `レビュアー` Transifex上でレビューします。必要に応じて翻訳者に修正依頼またはレビュアー側で修正を行い、レビュー完了ステータスにします。
-6. リソース内の翻訳がすべてレビュー完了となると、修正内容がGitHubに追加コミットとして連携されます。
-7. `レビュアー` GitHubのプルリクエスト内容をレビューし、マージします。
-8. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳後のドキュメントが生成されます。
+4. 翻訳が一旦完了したリソースは、GitHubに自動連携されてプルリクエストが作成されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳レビュー中のHTMLが生成されます。プリリクエストに記載のURLから参照することができます。
+5. `レビュアー` Transifex上またはビルドされたHTMLを参照してレビューします。必要に応じて翻訳者に修正依頼またはレビュアー側で修正を行い、レビュー完了ステータスにします。
+6. Transifex上でリソース内の翻訳がすべてレビュー完了となると、修正内容が再度GitHubに追加コミットとして連携されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)でまた自動ビルドも行われます。
+7. `レビュアー` GitHubのプルリクエスト内容を最終確認し、マージします。
+8. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされHTMLが生成され、[開発版の公開先サイト](http://keycloak-documentation.openstandia.jp/develop/ja_JP/index.html)に自動アップロードされます。
 
-[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からZIPファイルをダウンロードして内容を確認することができます。また、[開発版の公開先サイト](http://keycloak-documentation.openstandia.jp/develop/ja_JP/index.html)にも自動アップロードされます。
+※ [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からZIPファイルをダウンロードして内容を確認することもできます。
 
 ## 翻訳スタイルガイド
 [日本翻訳連盟](https://www.jtf.jp/jp/style_guide/styleguide_top.html)で公開されている[JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/jp/style_guide/pdf/jtf_style_guide.pdf)に従います。
