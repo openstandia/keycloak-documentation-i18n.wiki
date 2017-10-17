@@ -49,7 +49,7 @@
 
 ## 翻訳時の注意点
 
-### [AsciiDoc](https://github.com/asciidoc/asciidoc)記法を訳文でも使用する
+### AsciiDoc記法を訳文でも使用する
 
 以下は、上から ハイライト付き、イタリック、ボールドのスタイルた適用されます。訳文でもそのまま使用してください。
 
@@ -97,7 +97,7 @@ Each step is described in more detail ...
 endif::[] ifeval::[{project_product}==true]
 ```
 
-### [AsciiDoc](https://github.com/asciidoc/asciidoc)変数前後の半角スペースは不要
+### AsciiDoc変数前後の半角スペースは不要
 
 `{...}`の場合は前後に半角スペースを入れません。
 
@@ -123,7 +123,7 @@ endif::[] ifeval::[{project_product}==true]
 詳しくはlink:{installguide_link}[{installguide_name}]ならびに
 ```
 
-### [AsciiDoc](https://github.com/asciidoc/asciidoc)スタイル前後の半角スペースは必要
+### AsciiDocスタイル前後の半角スペースは必要
 
 `` *_` `` で囲まれたスタイル適用の場合は、**常に前後に必ず半角スペースを入れてください**。
 
@@ -149,5 +149,5 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 ## 技術的な仕組みについて
 
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
-本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使って[AsciiDoc](https://github.com/asciidoc/asciidoc)から翻訳対象のテキスト(`pot`ファイル)を抽出し、管理しています。
+本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使ってAsciiDocから翻訳対象のテキスト(`pot`ファイル)を抽出し、管理しています。
 また、翻訳支援サービスである[Transifex](https://www.transifex.com)に対して、抽出した`pot`ファイルをリソースとして登録しています。Transifex側で`pot`ファイルを翻訳すると、言語ごとに`po`ファイルが作成されます。この`po`ファイルをGitHubにコミットし、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)により最終的なHTMLを自動ビルドしています。
