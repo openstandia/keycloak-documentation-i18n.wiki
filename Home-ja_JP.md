@@ -11,17 +11,28 @@
 
 ## 事前準備
 
-翻訳作業の効率化や用語の統一のため、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)というサービスを利用しています。[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)のアカウント作成し、[keycloak-documentation-i18n プロジェクトページ](https://crowdin.com/project/keycloak-documentation-i18n) より翻訳参加を申し込んでください。
+翻訳作業の効率化や用語の統一のため、翻訳支援サービスである[Transifex](https://www.transifex.com)を利用しています。Transifexのアカウントを作成し、[keycloak-documentation-i18n プロジェクトページ](https://www.transifex.com/openstandia/keycloak-documentation-i18n) より翻訳参加を申し込んでください。なお、GitHubを利用している方で、翻訳作業をコントリビュートに反映したい場合は、GitHubで利用しているメールアドレスをTransifexのアカウントに設定してください(Transifexのアカウント作成時にGitHub連携で作成するとよいでしょう)。
 
-## 翻訳手順
+### Transifexアカウント設定の注意点
+**[Transifexのユーザ設定](https://www.transifex.com/user/settings/) > アカウント** にて設定した下記項目が、翻訳リソースの`git commit`の`Author`に自動設定されます。
 
-1. [Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)から、翻訳する言語をクリックします。
-2. 翻訳対象の`po`ファイルをクリックして編集画面を開きます。
-3. Crowdin上の編集画面で訳文を書いていき、保存します。
-4. 翻訳が完了したファイルは、レビュアーがCrowdin上でチェックします。
-5. 翻訳されたファイルは、[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)からGitHubに自動的にプルリクエストが出されます。
-4. レビュアーはプルリクエスト内容をレビューし、マージします。
-5. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳後のドキュメントが生成されます。[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からダウンロードして確認することができます。また、公開先サイト(準備中)に開発版として自動アップロードされます。
+* 氏名(Full name)
+* メールアドレス(Email)
+
+`git commit`の`Author`には、`氏名 <メールアドレス>`として自動設定されます。つまり、氏名・メールアドレスがGitのコミット履歴に記録されることになりますので、設定内容に注意してください。
+
+## 翻訳フロー
+
+1. `翻訳者` [Transifex](https://www.transifex.com/openstandia/keycloak-documentation-i18n/translate/#ja_JP)にアクセスして翻訳対象の一覧画面を開きます。
+2. `翻訳者` 翻訳対象の`po`ファイル(Transifexではリソースといいます)をクリックして編集画面を開きます。
+3. `翻訳者` Transifex上の編集画面で訳文を書いていき、保存します。
+4. 翻訳が完了したリソースは、GitHubに自動連携されてプルリクエストが作成されます。
+5. `レビュアー` Transifex上でレビューします。必要に応じて翻訳者に修正依頼またはレビュアー側で修正を行い、レビュー完了ステータスにします。
+6. リソース内の翻訳がすべてレビュー完了となると、修正内容がGitHubに追加コミットとして連携されます。
+7. `レビュアー` GitHubのプルリクエスト内容をレビューし、マージします。
+8. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳後のドキュメントが生成されます。
+
+[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からZIPファイルをダウンロードして内容を確認することができます。また、[開発版の公開先サイト](http://keycloak-documentation.openstandia.jp/develop/ja_JP/index.html)にも自動アップロードされます。
 
 ## 翻訳スタイルガイド
 [日本翻訳連盟](https://www.jtf.jp/jp/style_guide/styleguide_top.html)で公開されている[JTF日本語標準スタイルガイド（翻訳用）](https://www.jtf.jp/jp/style_guide/pdf/jtf_style_guide.pdf)に従います。
@@ -30,12 +41,11 @@
 
 ## 用語集について
 
-[Crowdin](https://crowdin.com/project/keycloak-documentation-i18n)で用語集を作成しています。
+[Transifexで用語集](https://www.transifex.com/openstandia/keycloak-documentation-i18n/glossary/ja_JP/)を作成しています。
 翻訳の際に、用語集にある単語・フレーズが登場した場合は用語集に合わせて翻訳してください。
 用語集に登録されている場合は、原文中の該当箇所が点線で下線が引かれて表示されるため、簡単に気づくことができます。
 
-用語集に登録した方がよい単語・フレーズがありましたら是非登録してください。原文の該当箇所をマウスで選択し、ポップアップメニューより
- **Create Term** をクリックすることで登録できます。
+用語集に登録した方がよい単語・フレーズがありましたら是非登録してください。
 
 ## 翻訳時の注意点
 
@@ -139,4 +149,5 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 ## 技術的な仕組みについて
 
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
-本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使って[AsciiDoc](https://github.com/asciidoc/asciidoc)から翻訳対象のテキスト(`po`ファイル)を抽出し、管理しています。
+本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使って[AsciiDoc](https://github.com/asciidoc/asciidoc)から翻訳対象のテキスト(`pot`ファイル)を抽出し、管理しています。
+また、翻訳支援サービスである[Transifex](https://www.transifex.com)に対して、抽出した`pot`ファイルをリソースとして登録しています。Transifex側で`pot`ファイルを翻訳すると、言語ごとに`po`ファイルが作成されます。この`po`ファイルをGitHubにコミットし、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)により最終的なHTMLを自動ビルドしています。
