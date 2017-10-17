@@ -4,14 +4,14 @@
 
 ## 翻訳手順について
 
-翻訳対象のテキストは、リポジトリ内の [i18nディレクトリ](https://github.com/openstandia/keycloak-documentation-i18n/tree/master/i18n) 以下で `po` ファイルとして管理しています。
-`po`ファイルは、ソフトウェアの国際化ライブラリである[gettext](https://www.gnu.org/software/gettext/)で利用されているテンプレートファイルと翻訳リソースファイルです。対応言語ごとに`po`ファイルを作成し、英語原文に対応する訳文を書いていきます。
+翻訳対象のテキストは、リポジトリ内の [i18nディレクトリ](https://github.com/openstandia/keycloak-documentation-i18n/tree/master/i18n) 以下で `pot`、`po` ファイルとして管理しています。
+`pot`、`po`ファイルは、ソフトウェアの国際化ライブラリである[gettext](https://www.gnu.org/software/gettext/)で利用されているテンプレートファイルと翻訳リソースファイルです。対応言語ごとに`po`ファイルを作成し、英語原文に対応する訳文を書いていきます。
 
-翻訳者は`po`ファイルを作成し訳文を書いていくのが主なタスクになります。なお、`po`ファイルの初回の生成はツールにより自動で行いますので、翻訳者が手動で作成する必要はありません。以下、詳細な翻訳手順になります。
+翻訳者は`po`ファイル内に訳文を書いていくのが主なタスクになります。以下、詳細な翻訳フローについて説明します。
 
 ## 事前準備
 
-翻訳作業の効率化や用語の統一のため、翻訳支援サービスである[Transifex](https://www.transifex.com)を利用しています。Transifexのアカウントを作成し、[keycloak-documentation-i18n プロジェクトページ](https://www.transifex.com/openstandia/keycloak-documentation-i18n) より翻訳参加を申し込んでください。なお、GitHubを利用している方で、翻訳作業をコントリビュートに反映したい場合は、GitHubで利用しているメールアドレスをTransifexのアカウントに設定してください(Transifexのアカウント作成時にGitHub連携で作成するとよいでしょう)。
+翻訳作業の効率化や用語の統一のため、翻訳支援サービスである[Transifex](https://www.transifex.com)を利用しています。Transifexのアカウントを作成し、[keycloak-documentation-i18n プロジェクトページ](https://www.transifex.com/openstandia/keycloak-documentation-i18n) より翻訳参加を申し込んでください。なお、GitHubを利用している方で、翻訳作業をGitHubのコントリビューションに反映したい場合は、GitHubで利用しているメールアドレスをTransifexのアカウントに設定してください(Transifexのアカウント作成時にGitHub連携で作成するとよいでしょう)。
 
 ### Transifexアカウント設定の注意点
 **[Transifexのユーザ設定](https://www.transifex.com/user/settings/) > アカウント** にて設定した下記項目が、翻訳リソースの`git commit`の`Author`に自動設定されます。
