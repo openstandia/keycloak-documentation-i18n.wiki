@@ -14,12 +14,12 @@
 翻訳作業の効率化や用語の統一のため、翻訳支援サービスである[Transifex](https://www.transifex.com)を利用しています。Transifexのアカウントを作成し、[keycloak-documentation-i18n プロジェクトページ](https://www.transifex.com/openstandia/keycloak-documentation-i18n) より翻訳参加を申し込んでください。なお、GitHubを利用している方で、翻訳作業をGitHubのコントリビューションに反映したい場合は、GitHubで利用しているメールアドレスをTransifexのアカウントに設定してください(Transifexのアカウント作成時にGitHub連携で作成するとよいでしょう)。
 
 ### Transifexアカウント設定の注意点
-**[Transifexのユーザ設定](https://www.transifex.com/user/settings/) > アカウント** にて設定した下記項目が、翻訳リソースの`git commit`の`Author`に自動設定されます。
+**[Transifexのユーザ設定](https://www.transifex.com/user/settings/) > アカウント** にて設定した下記項目が、翻訳リソースの `git commit` の `Author` に自動設定されます。
 
 * 氏名(Full name)
 * メールアドレス(Email)
 
-`git commit`の`Author`には、`氏名 <メールアドレス>`として自動設定されます。つまり、氏名・メールアドレスがGitのコミット履歴に記録されることになりますので、設定内容に注意してください。
+`git commit` の `Author` には、`氏名 <メールアドレス>` として自動設定されます。つまり、氏名・メールアドレスがGitのコミット履歴に記録されることになりますので、設定内容に注意してください。
 
 ## 翻訳フロー
 
