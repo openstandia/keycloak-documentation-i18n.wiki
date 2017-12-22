@@ -146,18 +146,29 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 下記のようなURLリンクの場合は**常に半角スペースを前後に入れてください**。でないと、HTML変換時にリンクにならないためです。
 
 ```
-After the server boots, open your browser and go to the http://localhost:8080/auth URL.
+ブラウザーを開きhttp://localhost:8080/authへ移動します。
 ↓
-サーバーが起動したあと、ブラウザーを開きURL http://localhost:8080/auth へ移動します。
+ブラウザーを開き http://localhost:8080/auth へ移動します。
 ```
 
 また、下記のように`[...]`で別名を付けている場合も同様に**半角スペースを前後に入れます**。
 
 ```
-In particular, the http://hawt.io[Hawtio] integration will not work with earlier versions of Fuse.
+特に、http://hawt.io[Hawtio]との統合は、Fuseの以前のバージョンでは機能しません。
 ↓
 特に、 http://hawt.io[Hawtio] との統合は、Fuseの以前のバージョンでは機能しません。
 ```
+
+### 設定値などで使用されている \_REQUIRED\_、\_OPTIONAL\_ は英語のままとする
+
+日本語で \_必須\_、\_任意\_ と訳してしまうと、フォントの問題で斜体になりません。ここは**英語のままで統一します**。
+
+```
+`client-keystore` が設定されている場合、これは _必須_ です。
+↓
+`client-keystore` が設定されている場合、これは _REQUIRED_ です。
+```
+
 
 ### 画面操作の指示で使用される単語は英語のままとする
 
