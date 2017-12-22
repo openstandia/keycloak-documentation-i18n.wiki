@@ -143,7 +143,7 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 
 ### クリック可能なURLリンクの場合は前後に半角スペースは必要
 
-下記のようなURLリンクの場合は半角スペースを前後に入れます。でないと、HTML変換時にリンクにならないためです。
+下記のようなURLリンクの場合は**常に半角スペースを前後に入れてください**。でないと、HTML変換時にリンクにならないためです。
 
 ```
 After the server boots, open your browser and go to the http://localhost:8080/auth URL.
@@ -151,7 +151,7 @@ After the server boots, open your browser and go to the http://localhost:8080/au
 サーバーが起動したあと、ブラウザーを開きURL http://localhost:8080/auth へ移動します。
 ```
 
-下記の用に`[...]`で別名を付けている場合も同様に半角スペースを前後に入れます。
+また、下記のように`[...]`で別名を付けている場合も同様に**半角スペースを前後に入れます**。
 
 ```
 In particular, the http://hawt.io[Hawtio] integration will not work with earlier versions of Fuse.
