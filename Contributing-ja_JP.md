@@ -183,16 +183,19 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 
 翻訳レビュアーはTransifex上で権限の付与をプロジェクト管理メンバーから受ける必要があります。翻訳レビュアーとして協力していただける場合は、[@wadahiro](https://twitter.com/wadahiro) に連絡をいただければと思います。[GitHubのIssue](https://github.com/openstandia/keycloak-documentation-i18n/issues)で連絡していただいても構いません。
 
-### 翻訳レビューのポイント
+### 翻訳レビュー方法
 
-下記の確認、修正を適宜お願いします。
+[GitHubのプルリクエスト](https://github.com/openstandia/keycloak-documentation-i18n/pulls)よりレビュー担当を1つ選択してください。プルリクエストのメッセージに、TransifexのURLと翻訳後のHTMLへのリンクが記載されています。スタイルや未翻訳箇所がないかHTMLも見つつ、Transifex上でレビューを行います。
 
-* 誤字脱字の修正
-* 用語集に合わせて訳語修正
-* Asciidocのスタイルミス修正
+以下、主なレビューポイントです。適宜修正また修正依頼をお願いします。
+
+* 誤字脱字の修正。
+* 用語集に合わせて訳語修正。
+* Asciidocのスタイルミス修正 (生成されたHTMLの方を見てください)。
+* 未翻訳箇所がないかチェック。ある場合は、該当センテンスに対してTransifex上から`@wadahiro`宛にメッセージを送って下さい。
 * 訳文が文脈的におかしい(機械翻訳を活用した場合にありがち)、読んでもすっと頭に入ってこないところの修正（修正方法に悩む場合は、適宜Transifex上のコメントで翻訳担当の方と `@wadahiro` `@ktamura` `@daian183`宛にメッセージを送って下さい。その際、コメントは**問題として追加**で記入してください。
 
-困ったことがあれば都度、Transifex上のコメントで送っていただいてもいいですし、[GitHubのIssue](https://github.com/openstandia/keycloak-documentation-i18n/issues)で書いていただいても構いません。
+その他何か困ったことがあれば都度、Transifex上のコメントまたは、[GitHubのIssue](https://github.com/openstandia/keycloak-documentation-i18n/issues)で書いていただいても構いません。
 
 なお、Transifex上で1つのリソースを全てレビュー完了としたタイミングで追加されるGitコミットのAuthorに、実施した翻訳レビュアーが設定される場合とされない場合(Authorは翻訳者のまま)があります。おそらく、Transifex側の問題だと考えています。すいませんが、Authorに設定されていないぞ！と怒らないようにお願いします :smile:
 
