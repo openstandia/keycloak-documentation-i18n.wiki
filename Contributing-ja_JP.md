@@ -7,7 +7,7 @@
 翻訳対象のテキストは、リポジトリ内の [i18nディレクトリ](https://github.com/openstandia/keycloak-documentation-i18n/tree/master/i18n) 以下で `pot`、`po` ファイルとして管理しています。
 `pot`、`po`ファイルは、ソフトウェアの国際化ライブラリである[gettext](https://www.gnu.org/software/gettext/)で利用されているテンプレートファイルと翻訳リソースファイルです。対応言語ごとに`po`ファイルを作成し、英語原文に対応する訳文を書いていきます。
 
-翻訳者は`po`ファイル内に訳文を書いていくのが主なタスクになります。以下、詳細な翻訳フローについて説明します。
+翻訳者は`po`ファイル内に訳文を書いていくのが主なタスクになりますが、後述の翻訳支援サービスを利用して編集するため、翻訳者が`po`ファイルを直接触ることは基本ありません。以下、詳細な翻訳フローについて説明します。
 
 ## 事前準備
 
@@ -29,9 +29,9 @@
 2. `翻訳者` 翻訳対象の`po`ファイル(Transifexではリソースといいます)をクリックして編集画面を開きます。
 3. `翻訳者` Transifex上の編集画面で訳文を書いていき、保存します。
 4. 翻訳が一旦完了したリソースは、GitHubに自動連携されてプルリクエストが作成されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳レビュー中のHTMLが生成されます。プルリクエストに記載のURLから参照することができます。
-5. `レビュアー` Transifex上またはビルドされたHTMLを参照してレビューします。必要に応じて翻訳者に修正依頼またはレビュアー側で修正を行い、レビュー完了ステータスにします。
+5. `翻訳レビュアー` プルリクエストからレビュー対象を選び、TransifexまたはビルドされたHTMLを参照してレビューします。必要に応じて翻訳者にTransifex上で修正依頼またはレビュアー側で修正を行い、Transifexにてレビュー完了ステータスにします。
 6. Transifex上でリソース内の翻訳がすべてレビュー完了となると、修正内容が再度GitHubに追加コミットとして連携されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)でまた自動ビルドも行われます。
-7. `レビュアー` GitHubのプルリクエスト内容を最終確認し、マージします。
+7. `マージレビュアー` GitHubのプルリクエスト内容を最終確認し、マージします。
 8. [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされHTMLが生成され、[開発版の公開先サイト](http://keycloak-documentation.openstandia.jp/develop/ja_JP/index.html)に自動アップロードされます。
 
 ※ [CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)のビルド結果の Artifacts からZIPファイルをダウンロードして内容を確認することもできます。
@@ -176,6 +176,25 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 
 画面内のラベルやボタン名については翻訳せずに、英語のままとしてください。
 マニュアル中のキャプチャ画像は英語のままのため、そちらに合わせます。
+
+## 翻訳レビュアーについて
+
+### Transifexのレビュアー権限
+
+翻訳レビュアーはTransifex上で権限の付与をプロジェクト管理メンバーから受ける必要があります。翻訳レビュアーとして協力していただける場合は、[@wadahiro](https://twitter.com/wadahiro) に連絡をいただければと思います。[GitHubのIssue](https://github.com/openstandia/keycloak-documentation-i18n/issues)で連絡していただいても構いません。
+
+### 翻訳レビューのポイント
+
+下記の確認、修正を適宜お願いします。
+
+* 誤字脱字の修正
+* 用語集に合わせて訳語修正
+* Asciidocのスタイルミス修正
+* 訳文が文脈的におかしい(機械翻訳を活用した場合にありがち)、読んでもすっと頭に入ってこないところの修正（修正方法に悩む場合は、適宜Transifex上のコメントで翻訳担当の方と `@wadahiro` `@ktamura` `@daian183`宛にメッセージを送って下さい。その際、コメントは**問題として追加**で記入してください。
+
+困ったことがあれば都度、Transifex上のコメントで送っていただいてもいいですし、[GitHubのIssue](https://github.com/openstandia/keycloak-documentation-i18n/issues)で書いていただいても構いません。
+
+なお、Transifex上で1つのリソースを全てレビュー完了としたタイミングで追加されるGitコミットのAuthorに、実施した翻訳レビュアーが設定される場合とされない場合(Authorは翻訳者のまま)があります。おそらく、Transifex側の問題だと考えています。すいませんが、Authorに設定されていないぞ！と怒らないようにお願いします :smile:
 
 ## 技術的な仕組みについて
 
