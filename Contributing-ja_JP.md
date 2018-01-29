@@ -28,7 +28,7 @@
 1. `翻訳者` [Transifex](https://www.transifex.com/openstandia/keycloak-documentation-i18n/translate/#ja_JP)にアクセスして翻訳対象の一覧画面を開きます。
 2. `翻訳者` 翻訳対象の`po`ファイル(Transifexではリソースといいます)をクリックして編集画面を開きます。
 3. `翻訳者` Transifex上の編集画面で訳文を書いていき、保存します。
-4. 翻訳が一旦完了したリソースは、GitHubに自動連携されてプルリクエストが作成されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳レビュー中のHTMLが生成されます。プリリクエストに記載のURLから参照することができます。
+4. 翻訳が一旦完了したリソースは、GitHubに自動連携されてプルリクエストが作成されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)で自動ビルドされ、翻訳レビュー中のHTMLが生成されます。プルリクエストに記載のURLから参照することができます。
 5. `レビュアー` Transifex上またはビルドされたHTMLを参照してレビューします。必要に応じて翻訳者に修正依頼またはレビュアー側で修正を行い、レビュー完了ステータスにします。
 6. Transifex上でリソース内の翻訳がすべてレビュー完了となると、修正内容が再度GitHubに追加コミットとして連携されます。この際、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)でまた自動ビルドも行われます。
 7. `レビュアー` GitHubのプルリクエスト内容を最終確認し、マージします。
