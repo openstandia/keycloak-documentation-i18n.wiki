@@ -204,3 +204,5 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
 本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使ってAsciiDocから翻訳対象のテキスト(`pot`ファイル)を抽出し、管理しています。
 また、翻訳支援サービスである[Transifex](https://www.transifex.com)に対して、抽出した`pot`ファイルをリソースとして登録しています。Transifex側で`pot`ファイルを翻訳すると、言語ごとに`po`ファイルが作成されます。この`po`ファイルをGitHubにコミットし、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)により最終的なHTMLを自動ビルドしています。
+
+詳細な技術的な仕組みについては、[Keycloak by OpenStandia Advent Calendar 2017](https://qiita.com/wadahiro/items/53f50df7241dc7d61d0c)にて[OSSドキュメント翻訳を支える技術 (Keycloakを題材に)](https://qiita.com/wadahiro/items/53f50df7241dc7d61d0c)として書いていますのでこちらを参照してください。
