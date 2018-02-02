@@ -200,6 +200,16 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 
 なお、Transifex上で1つのリソースを全てレビュー完了としたタイミングで追加されるGitコミットのAuthorに、実施した翻訳レビュアーが設定される場合とされない場合(Authorは翻訳者のまま)があります。おそらく、Transifex側の問題だと考えています。すいませんが、Authorに設定されていないぞ！と怒らないようにお願いします :smile:
 
+### Transifexでのレビュー操作の注意点
+
+Transifex上で担当の1つのリソースを一旦すべてレビュー済みとした後に、誤りに気づいて追加修正したい場合は、一度未レビュー状態に戻した上で修正を行って下さい。
+
+1. 未レビュー状態に戻す
+2. 翻訳修正して保存
+3. レビュー完了にする
+
+これは、Transifextの仕様で、すべてレビュー完了の状態で修正しても、変更情報がGitHubに通知されないためです。結果、プルリクエストに反映されず、修正した翻訳が反映されません。
+
 ## 技術的な仕組みについて
 
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
