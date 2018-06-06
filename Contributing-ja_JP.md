@@ -226,6 +226,27 @@ Transifex上で担当の1つのリソースを一旦すべてレビュー済み�
 
 これは、Transifextの仕様で、すべてレビュー完了の状態で修正しても、変更情報がGitHubに通知されないためです。結果、プルリクエストに反映されず、修正した翻訳が反映されません。
 
+## 翻訳対象バージョンの更新方法
+
+翻訳対象であるkeycloak-documentationのバージョンを最新化する方法について説明します。この作業では、Transifex側への原文データの再登録も必要になります。よって、 **Transifexへの原文データのpush作業が必要になるため、管理権限が必要です。TransifexのAPIキーが求められるため、事前に発行しておいてください。**
+
+以下の流れで作業を行います。
+
+1. `develop` ブランチより作業用ブランチを作成します。
+2. `rm -rf i18n/pot/*` で旧バージョンのPOTファイルを一旦削除します。
+3. `rm -rf source` で旧バージョンのオリジナルソースファイルリポジトリを一旦削除します。
+4. `settings.sh` の `SOURCE_REVISION=4.0.0.Beta3` を翻訳対象のタグに更新します。
+5. `./update-po4acfg.sh` を実行し、新ソースをclone & checkoutしつつ、`po4a.cfg` を再生成します(同時に、POT格納用のディレクトリが新規に作られます)。
+6. `./update-po.sh` を実行し、POTファイルの生成を行います。
+7. `./txsetup.sh` を実行し、POTファイルの一覧から `.tx/config` を再生成します。
+8. `git add settings.sh i18n/pot/ po4a.cfg .tx/config` を行い、コミット対象の更新ファイルを登録します。**POファイルはコミットに含めません。**
+9. 必要であれば、`site/index.html` に記載の翻訳対象バージョンを更新して `git add site/index.html` します。
+10. `git commit` します。
+11. `git push` して、`develop`ブランチに対してプルリクエストを作成します。
+12. ブランチビルドが正常に完了、ブランチプレビューサイト (http://keycloak-documentation.openstandia.jp/<ブランチ名>/) を確認します。
+13. `./update-tx.sh` を実行し、POTファイルの内容(原文データ)をTransifex側に反映します。なお、初回のみ、TransifexのAPIキーを入力する必要があります(`$HOME/.transifexrc`に保存されます)。
+14. プルリクエストをマージします。
+
 ## 技術的な仕組みについて
 
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
