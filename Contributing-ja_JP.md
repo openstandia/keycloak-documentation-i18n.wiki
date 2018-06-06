@@ -244,7 +244,7 @@ Transifex上で担当の1つのリソースを一旦すべてレビュー済み�
 10. `git commit` します。
 11. `git push` して、`develop`ブランチに対してプルリクエストを作成します。
 12. ブランチビルドが正常に完了、ブランチプレビューサイト (http://keycloak-documentation.openstandia.jp/<ブランチ名>/) を確認します。
-13. `./update-tx.sh` を実行し、POTファイルの内容(原文データ)をTransifex側に反映します。なお、初回のみ、TransifexのAPIキーを入力する必要があります(`$HOME/.transifexrc`に保存されます)。
+13. `./update-tx.sh develop` を実行し、developブランチ～作業ブランチで更新されたPOTファイル一覧を抽出し、POTの内容(原文データ)をTransifex側に反映します。なお、初回のみ、TransifexのAPIキーを入力する必要があります(`$HOME/.transifexrc`に保存されます)。
 14. プルリクエストをマージします。
 
 ## 技術的な仕組みについて
