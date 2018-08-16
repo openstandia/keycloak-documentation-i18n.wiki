@@ -188,7 +188,7 @@ WAR MODULE NAMEを*vanilla*に書き換えます。
 ```
 
 ### トリプルバッククォートに注意
-翻訳後の文章が、トリプルバッククォート始まりの場合はAsciidoctorのビルドでエラーとなってしまう問題があります(#965)。
+翻訳後の文章が、トリプルバッククォート始まりの場合はAsciidoctorのビルドでエラーとなってしまう問題があります([#965](https://github.com/openstandia/keycloak-documentation-i18n/issues/965))。
 回避策として、先頭始まりとなる場合は代わりにシングルバッククォートを利用します。
 
 ```
