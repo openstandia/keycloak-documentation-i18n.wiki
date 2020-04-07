@@ -239,7 +239,14 @@ Transifex上で担当の1つのリソースを一旦すべてレビュー済み�
 
 翻訳対象であるkeycloak-documentationのバージョンを最新化する方法について説明します。この作業では、Transifex側への原文データの再登録も必要になります。よって、 **Transifexへの原文データのpush作業が必要になるため、管理権限が必要です。TransifexのAPIキーが求められるため、事前に発行しておいてください。**
 
-以下の流れで作業を行います。
+### 必要なソフトウェアの準備
+
+* `tx` コマンドが使えるように、[Transifex CLI client](https://docs.transifex.com/client/installing-the-client)をインストールしてください。
+* パッチ適用版 `po4a` コマンドが使えるように、`docker pull openstandia/keycloak-documentation-i18n:po4a-patch` しておきます。
+
+### 更新手順
+
+`docker run --rm -it -v $(pwd):/build openstandia/keycloak-documentation-i18n:po4a-patch bash` で作業用コンテナのシェルを起動し、以下の流れで更新作業を行います。
 
 1. `develop` ブランチより作業用ブランチを作成します。
 2. `rm -rf i18n/pot/*` で旧バージョンのPOTファイルを一旦削除します。
