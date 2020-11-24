@@ -11,7 +11,8 @@
 
 ## 事前準備
 
-翻訳作業の効率化や用語の統一のため、翻訳支援サービスである[Transifex](https://www.transifex.com)を利用しています。Transifexのアカウントを作成し、[keycloak-documentation-i18n プロジェクトページ](https://www.transifex.com/openstandia/keycloak-documentation-i18n) より翻訳参加を申し込んでください。なお、GitHubを利用している方で、翻訳作業をGitHubのコントリビューションに反映したい場合は、GitHubで利用しているメールアドレスをTransifexのアカウントに設定してください(Transifexのアカウント作成時にGitHub連携で作成するとよいでしょう)。
+翻訳作業の効率化や用語の統一のため、翻訳支援サービスである[Transifex](https://www.transifex.com)を利用しています。Transifexのアカウントを作成し、[keycloak-documentation-i18n プロジェクトページ](https://www.transifex.com/openstandia/keycloak-documentation-i18n) より翻訳参加を申し込んでください。申込後、Twitterで[@wadahiro](https://twitter.com/wadahiro)宛に一報いただけると助かります(Transifexの通知に気づかない場合がありますので)。
+なお、GitHubを利用している方で、翻訳作業をGitHubのコントリビューションに反映したい場合は、GitHubで利用しているメールアドレスをTransifexのアカウントに設定してください(Transifexのアカウント作成時にGitHub連携で作成するとよいでしょう)。
 
 ### Transifexアカウント設定の注意点
 **[Transifexのユーザ設定](https://www.transifex.com/user/settings/) > アカウント** にて設定した下記項目が、翻訳リソースの `git commit` の `Author` に自動設定されます。
