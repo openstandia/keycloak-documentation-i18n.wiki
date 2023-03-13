@@ -238,36 +238,28 @@ Transifex上で担当の1つのリソースを一旦すべてレビュー済み�
 
 ## 翻訳対象バージョンの更新方法
 
-翻訳対象であるkeycloak-documentationのバージョンを最新化する方法について説明します。この作業では、Transifex側への原文データの再登録も必要になります。よって、 **Transifexへの原文データのpush作業が必要になるため、管理権限が必要です。TransifexのAPIキーが求められるため、事前に発行しておいてください。**
+翻訳対象であるkeycloak-documentationのバージョンを最新化する方法について説明します。
 
 ### 必要なソフトウェアの準備
 
-* `tx` コマンドが使えるように、[Transifex CLI client](https://docs.transifex.com/client/installing-the-client)をインストールしてください。
-* パッチ適用版 `po4a` コマンドが使えるように、`docker pull openstandia/keycloak-documentation-i18n:po4a-patch` しておきます。
+* `asciidoctor` コマンドが使えるように、[Asciidoctor](https://asciidoctor.org/)をインストールしてください。
+* パッチ適用版[asciidoctor-i18n](https://github.com/wadahiro/asciidoctor-i18n/tree/fix-bold-in-title)をインストールしてください。
 
 ### 更新手順
 
-`docker run --rm -it -v $(pwd):/build openstandia/keycloak-documentation-i18n:po4a-patch bash` で作業用コンテナのシェルを起動し、以下の流れで更新作業を行います。
-
-1. `develop` ブランチより作業用ブランチを作成します。
-2. `rm -rf i18n/pot/*` で旧バージョンのPOTファイルを一旦削除します。
-3. `rm -rf source` で旧バージョンのオリジナルソースファイルリポジトリを一旦削除します。
-4. `settings.sh` の `SOURCE_REVISION=4.0.0.Beta3` を翻訳対象のタグに更新します。
-5. `./update-po4acfg.sh` を実行し、新ソースをclone & checkoutしつつ、`po4a.cfg` を再生成します(同時に、POT格納用のディレクトリが新規に作られます)。
-6. `./update-po.sh` を実行し、POTファイルの生成を行います。
-7. `./txsetup.sh` を実行し、POTファイルの一覧から `.tx/config` を再生成します。
-8. `git add settings.sh i18n/pot/ po4a.cfg .tx/config` を行い、コミット対象の更新ファイルを登録します。**POファイルはコミットに含めません。**
-9. 必要であれば、`site/index.html` に記載の翻訳対象バージョンを更新して `git add site/index.html` します。
-10. `git commit` します。
-11. `git push` して、`develop`ブランチに対してプルリクエストを作成します。
-12. ブランチビルドが正常に完了、ブランチプレビューサイト (http://keycloak-documentation.openstandia.jp/<ブランチ名>/) を確認します。
-13. `./update-tx.sh develop` を実行し、developブランチ～作業ブランチで更新されたPOTファイル一覧を抽出し、POTの内容(原文データ)をTransifex側に反映します。なお、初回のみ、TransifexのAPIキーを入力する必要があります(`$HOME/.transifexrc`に保存されます)。
-14. プルリクエストをマージします。
+1. `develop` ブランチより作業用ブランチを作成します (e.g. `git checkout -b add-v21`)。
+2. 対応するKeycloakバージョン用のPOファイル格納ディレクトリを作成します (e.g. `mkdir src/21.0`)。この時作成するディレクトリ名には、マイナーバージョン番号は付けないでおきます。
+3. `./create-po.sh` で追加したディレクトリに対応するバージョンの`po`ファイルを生成します。
+4. `git add src/{追加したディレクトリ}` を行います。**更新対象外のバージョンのディレクトリの`po`ファイルはコミットに含めません。**
+5. `site/preview.html` に記載の翻訳対象バージョンを更新して `git add site/preview.html` します。
+6. `git commit` します。
+7. `git push` して、`develop`ブランチに対してプルリクエストを作成します。
+8. プルリクエストをマージします。
 
 ## 技術的な仕組みについて
 
 [keycloak-documentation](https://github.com/keycloak/keycloak-documentation)は、2017/09/12時点では[AsciiDoc](https://github.com/asciidoc/asciidoc)で書かれています。
-本家の更新に翻訳が追随しやすいように、[po4a](po4a.alioth.debian.org)を使ってAsciiDocから翻訳対象のテキスト(`pot`ファイル)を抽出し、管理しています。
-また、翻訳支援サービスである[Transifex](https://www.transifex.com)に対して、抽出した`pot`ファイルをリソースとして登録しています。Transifex側で`pot`ファイルを翻訳すると、言語ごとに`po`ファイルが作成されます。この`po`ファイルをGitHubにコミットし、[CircleCI](https://circleci.com/gh/openstandia/keycloak-documentation-i18n)により最終的なHTMLを自動ビルドしています。
+本家の更新に翻訳が追随しやすいように、[asciidoctor-i18n](https://github.com/seikichi/asciidoctor-i18n)を使ってAsciiDocから翻訳対象のテキスト(`po`ファイル)を抽出し、管理しています。
+また、翻訳支援サービスである[Transifex](https://www.transifex.com)に対して、抽出した`po`ファイルをリソースとして登録しています。Transifex側で`po`ファイルを翻訳すると、翻訳結果がGitHubに自動的にコミットされます。GitHub Actionによる自動ビルドで、[asciidoctor-i18n](https://github.com/seikichi/asciidoctor-i18n)を使って最終的なHTMLを自動ビルドしています。
 
-詳細な技術的な仕組みについては、[Keycloak by OpenStandia Advent Calendar 2017](https://qiita.com/advent-calendar/2017/keycloak-by-openstandia)にて[OSSドキュメント翻訳を支える技術 (Keycloakを題材に)](https://qiita.com/wadahiro/items/53f50df7241dc7d61d0c)として書いていますのでこちらを参照してください。
+※以前はpo4aを使って`po`ファイルを管理していましたが、現在は[asciidoctor-i18n](https://github.com/seikichi/asciidoctor-i18n)を使った管理方法になっています。以前の詳細な技術的な仕組みについては、[Keycloak by OpenStandia Advent Calendar 2017](https://qiita.com/advent-calendar/2017/keycloak-by-openstandia)にて[OSSドキュメント翻訳を支える技術 (Keycloakを題材に)](https://qiita.com/wadahiro/items/53f50df7241dc7d61d0c)として書いています。
