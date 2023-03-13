@@ -245,12 +245,22 @@ Transifex上で担当の1つのリソースを一旦すべてレビュー済み�
 * `asciidoctor` コマンドが使えるように、[Asciidoctor](https://asciidoctor.org/)をインストールしてください。
 * パッチ適用版[asciidoctor-i18n](https://github.com/wadahiro/asciidoctor-i18n/tree/fix-bold-in-title)をインストールしてください。
 
-### 更新手順
+### メジャーバージョンアップ時
 
 1. `develop` ブランチより作業用ブランチを作成します (e.g. `git checkout -b add-v21`)。
 2. 対応するKeycloakバージョン用のPOファイル格納ディレクトリを作成します (e.g. `mkdir src/21.0`)。この時作成するディレクトリ名には、マイナーバージョン番号は付けないでおきます。
 3. `./create-po.sh` で追加したディレクトリに対応するバージョンの`po`ファイルを生成します。
 4. `git add src/{追加したディレクトリ}` を行います。**更新対象外のバージョンのディレクトリの`po`ファイルはコミットに含めません。**
+5. `site/preview.html` に記載の翻訳対象バージョンを更新して `git add site/preview.html` します。
+6. `git commit` します。
+7. `git push` して、`develop`ブランチに対してプルリクエストを作成します。
+8. プルリクエストをマージします。
+
+### マイナーバージョンアップ時
+
+1. `develop` ブランチより作業用ブランチを作成します (e.g. `git checkout -b update-v21`)。
+2. `./create-po.sh` でマイナーバージョンアップ対応するバージョンのディレクトリ配下の`po`ファイルを更新します。
+4. `git add src/{更新したディレクトリ}` を行います。**更新対象外のバージョンのディレクトリの`po`ファイルはコミットに含めません。**
 5. `site/preview.html` に記載の翻訳対象バージョンを更新して `git add site/preview.html` します。
 6. `git commit` します。
 7. `git push` して、`develop`ブランチに対してプルリクエストを作成します。
