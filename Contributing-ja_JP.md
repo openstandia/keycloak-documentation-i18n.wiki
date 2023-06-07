@@ -244,6 +244,9 @@ Transifex上で担当の1つのリソースを一旦すべてレビュー済み�
 
 * `asciidoctor` コマンドが使えるように、[Asciidoctor](https://asciidoctor.org/)をインストールしてください。
 * パッチ適用版[asciidoctor-i18n](https://github.com/wadahiro/asciidoctor-i18n/tree/fix-bold-in-title)をインストールしてください。
+* `bc` コマンドが使えるようにインストールしてください。
+
+Note: Dockerが使える環境であれば、 `openstandia/keycloak-documentation-i18n:asciidoctor` を使うことでローカルに上記ソフトウェアを個別にインストールする必要はありません。
 
 ### メジャーバージョンアップ時
 
